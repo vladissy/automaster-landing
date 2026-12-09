@@ -41,7 +41,7 @@ class AnimationController {
   // Scroll-triggered animations using Intersection Observer
   private initScrollAnimations(): void {
     if (this.prefersReducedMotion) {
-      document.querySelectorAll('[data-animate]').forEach(el => {
+      document.querySelectorAll('[data-animate]').forEach((el) => {
         (el as HTMLElement).style.opacity = '1';
         (el as HTMLElement).style.transform = 'none';
       });
@@ -58,8 +58,8 @@ class AnimationController {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const el = entry.target as HTMLElement;
-          const delay = parseInt(el.dataset.delay || '0', 10);
-          const animation = el.dataset.animate;
+          const delay = parseInt(el.dataset['delay'] || '0', 10);
+          // const animation = el.dataset['animate']; // reserved for future use
 
           if (delay > 0) {
             el.style.transitionDelay = `${delay}ms`;
@@ -71,13 +71,13 @@ class AnimationController {
       });
     }, observerOptions);
 
-    document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+    document.querySelectorAll('[data-animate]').forEach((el) => observer.observe(el));
     this.observers.push(observer);
   }
 
   // Header scroll effect
   private initHeaderScroll(): void {
-    const header = document.querySelector('header[data-header]');
+    const header = document.querySelector('header[data-header]') as HTMLElement | null;
     if (!header) return;
 
     let lastScrollY = window.scrollY;
@@ -97,19 +97,23 @@ class AnimationController {
       ticking = false;
     };
 
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(updateHeader);
-        ticking = true;
-      }
-    }, { passive: true });
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(updateHeader);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
   }
 
   // Mobile menu toggle
   private initMobileMenu(): void {
-    const toggle = document.querySelector('[data-mobile-menu-toggle]');
-    const menu = document.querySelector('[data-mobile-menu]');
-    const overlay = document.querySelector('[data-mobile-overlay]');
+    const toggle = document.querySelector('[data-mobile-menu-toggle]') as HTMLButtonElement | null;
+    const menu = document.querySelector('[data-mobile-menu]') as HTMLElement | null;
+    const overlay = document.querySelector('[data-mobile-overlay]') as HTMLElement | null;
     const links = document.querySelectorAll('[data-mobile-nav-link]');
 
     if (!toggle || !menu || !overlay) return;
@@ -130,12 +134,16 @@ class AnimationController {
 
     toggle.addEventListener('click', () => {
       const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      isOpen ? closeMenu() : openMenu();
+      if (isOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
     });
 
     overlay.addEventListener('click', closeMenu);
 
-    links.forEach(link => {
+    links.forEach((link) => {
       link.addEventListener('click', closeMenu);
     });
 
@@ -149,20 +157,25 @@ class AnimationController {
 
   // Sticky CTA on mobile
   private initStickyCTA(): void {
-    const stickyCTA = document.querySelector('[data-sticky-cta]');
-    const hero = document.querySelector('section[aria-labelledby="hero-title"]');
+    const stickyCTA = document.querySelector('[data-sticky-cta]') as HTMLElement | null;
+    const hero = document.querySelector(
+      'section[aria-labelledby="hero-title"]'
+    ) as HTMLElement | null;
 
     if (!stickyCTA || !hero) return;
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) {
-          stickyCTA.classList.remove('hidden');
-        } else {
-          stickyCTA.classList.add('hidden');
-        }
-      });
-    }, { rootMargin: '-100px 0px 0px 0px' });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            stickyCTA.classList.remove('hidden');
+          } else {
+            stickyCTA.classList.add('hidden');
+          }
+        });
+      },
+      { rootMargin: '-100px 0px 0px 0px' }
+    );
 
     observer.observe(hero);
     this.observers.push(observer);
@@ -175,50 +188,59 @@ class AnimationController {
     const counters = document.querySelectorAll('[data-counter]');
     if (!counters.length) return;
 
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const el = entry.target as HTMLElement;
-          const target = parseFloat(el.dataset.target || '0');
-          const duration = 2000;
-          const start = performance.now();
+    const counterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            const target = parseFloat(el.dataset['target'] || '0');
+            const duration = 2000;
+            const start = performance.now();
 
-          const animate = (now: number) => {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
-            const current = Math.floor(target * eased);
-            el.textContent = current.toLocaleString() + (el.dataset.target?.includes('+') ? '+' : '');
-            if (progress < 1) {
-              requestAnimationFrame(animate);
-            } else {
-              el.textContent = el.dataset.target || '0';
-            }
-          };
+            const animate = (now: number) => {
+              const progress = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+              const current = Math.floor(target * eased);
+              const targetStr = el.dataset['target'] || '0';
+              el.textContent = current.toLocaleString() + (targetStr.includes('+') ? '+' : '');
+              if (progress < 1) {
+                requestAnimationFrame(animate);
+              } else {
+                el.textContent = targetStr;
+              }
+            };
 
-          requestAnimationFrame(animate);
-          counterObserver.unobserve(el);
-        }
-      });
-    }, { rootMargin: '0px 0px -20% 0px' });
+            requestAnimationFrame(animate);
+            counterObserver.unobserve(el);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -20% 0px' }
+    );
 
-    counters.forEach(el => counterObserver.observe(el));
+    counters.forEach((el) => counterObserver.observe(el));
     this.observers.push(counterObserver);
   }
 
   // Before/After image sliders
   private initBeforeAfterSliders(): void {
-    const sliders = document.querySelectorAll('.before-after-slider');
+    const sliders = document.querySelectorAll('.before-after-slider') as NodeListOf<HTMLElement>;
 
-    sliders.forEach(slider => {
-      const afterImage = slider.querySelector('.after-image') as HTMLElement;
-      const handle = slider.querySelector('[data-slider-handle]') as HTMLElement;
-      const grip = slider.querySelector('[data-grip]') as HTMLElement;
+    sliders.forEach((slider) => {
+      const afterImage = slider.querySelector('.after-image') as HTMLElement | null;
+      const handle = slider.querySelector('[data-slider-handle]') as HTMLElement | null;
+      const grip = slider.querySelector('[data-grip]') as HTMLElement | null;
 
       if (!afterImage || !handle || !grip) return;
 
       let isDragging = false;
-      let startX = 0;
-      let startLeft = 50;
+
+      const getClientX = (e: MouseEvent | TouchEvent): number => {
+        if (e instanceof TouchEvent) {
+          return e.touches[0]?.clientX ?? 0;
+        }
+        return e.clientX;
+      };
 
       const updateSlider = (clientX: number) => {
         const rect = slider.getBoundingClientRect();
@@ -232,7 +254,7 @@ class AnimationController {
 
       const onMouseMove = (e: MouseEvent | TouchEvent) => {
         if (!isDragging) return;
-        const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
+        const clientX = getClientX(e);
         updateSlider(clientX);
       };
 
@@ -245,13 +267,13 @@ class AnimationController {
         document.removeEventListener('touchend', onMouseUp);
       };
 
-      const onMouseDown = (e: MouseEvent | TouchEvent) => {
+      const onMouseDown = (_e: MouseEvent | TouchEvent) => {
         isDragging = true;
         slider.classList.add('dragging');
-        const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
-        const rect = slider.getBoundingClientRect();
-        startX = clientX - rect.left;
-        startLeft = (startX / rect.width) * 100;
+        // const clientX = getClientX(_e); // reserved for future use
+        // const rect = slider.getBoundingClientRect(); // reserved for future use
+        // const startX = clientX - rect.left; // reserved for future use
+        // const startLeft = (startX / rect.width) * 100; // reserved for future use
 
         document.addEventListener('mousemove', onMouseMove);
         document.addEventListener('mouseup', onMouseUp);
@@ -263,13 +285,13 @@ class AnimationController {
       grip.addEventListener('touchstart', onMouseDown, { passive: true });
 
       // Click on slider to move
-      slider.addEventListener('click', (e) => {
+      slider.addEventListener('click', (e: MouseEvent) => {
         if (e.target === grip || handle.contains(e.target as Node)) return;
         updateSlider(e.clientX);
       });
 
       // Keyboard support
-      handle.addEventListener('keydown', (e) => {
+      handle.addEventListener('keydown', (e: KeyboardEvent) => {
         let percentage = parseFloat(handle.style.left) || 50;
         switch (e.key) {
           case 'ArrowLeft':
@@ -297,9 +319,9 @@ class AnimationController {
 
   // Reviews carousel
   private initReviewsCarousel(): void {
-    const track = document.querySelector('[data-track]') as HTMLElement;
-    const prevBtn = document.querySelector('[data-prev]') as HTMLButtonElement;
-    const nextBtn = document.querySelector('[data-next]') as HTMLButtonElement;
+    const track = document.querySelector('[data-track]') as HTMLElement | null;
+    const prevBtn = document.querySelector('[data-prev]') as HTMLButtonElement | null;
+    const nextBtn = document.querySelector('[data-next]') as HTMLButtonElement | null;
     const dots = document.querySelectorAll('[data-dot]');
 
     if (!track || !prevBtn || !nextBtn) return;
@@ -310,7 +332,8 @@ class AnimationController {
     let maxIndex = 0;
 
     const updateCarousel = () => {
-      const container = track.parentElement as HTMLElement;
+      const container = track.parentElement as HTMLElement | null;
+      if (!container) return;
       const containerWidth = container.offsetWidth;
 
       if (window.innerWidth >= 1024) {
@@ -323,7 +346,7 @@ class AnimationController {
 
       itemWidth = containerWidth / itemsPerView;
       const children = Array.from(track.children) as HTMLElement[];
-      children.forEach(child => {
+      children.forEach((child) => {
         child.style.width = `${itemWidth}px`;
         child.style.flexShrink = '0';
       });
@@ -363,19 +386,32 @@ class AnimationController {
     let touchStartX = 0;
     let touchStartIndex = 0;
 
-    track.addEventListener('touchstart', (e) => {
-      touchStartX = e.touches[0].clientX;
-      touchStartIndex = currentIndex;
-    }, { passive: true });
+    track.addEventListener(
+      'touchstart',
+      (e: TouchEvent) => {
+        const touch = e.touches[0];
+        if (touch) {
+          touchStartX = touch.clientX;
+          touchStartIndex = currentIndex;
+        }
+      },
+      { passive: true }
+    );
 
-    track.addEventListener('touchmove', (e) => {
-      const deltaX = e.touches[0].clientX - touchStartX;
-      const threshold = itemWidth * 0.3;
-      if (Math.abs(deltaX) > threshold) {
-        const direction = deltaX > 0 ? -1 : 1;
-        goToSlide(touchStartIndex + direction);
-      }
-    }, { passive: true });
+    track.addEventListener(
+      'touchmove',
+      (e: TouchEvent) => {
+        const touch = e.touches[0];
+        if (!touch) return;
+        const deltaX = touch.clientX - touchStartX;
+        const threshold = itemWidth * 0.3;
+        if (Math.abs(deltaX) > threshold) {
+          const direction = deltaX > 0 ? -1 : 1;
+          goToSlide(touchStartIndex + direction);
+        }
+      },
+      { passive: true }
+    );
 
     // Auto-slide
     let autoSlideInterval: number;
@@ -401,31 +437,33 @@ class AnimationController {
   private initFAQAccordion(): void {
     const triggers = document.querySelectorAll('[data-faq-trigger]');
 
-    triggers.forEach(trigger => {
+    triggers.forEach((trigger) => {
       trigger.addEventListener('click', () => {
-        const item = trigger.closest('[data-faq-item]') as HTMLElement;
-        const content = item.querySelector('[data-faq-content]') as HTMLElement;
-        const isOpen = item.classList.contains('is-open');
+        const item = trigger.closest('[data-faq-item]') as HTMLElement | null;
+        const content = item?.querySelector('[data-faq-content]') as HTMLElement | null;
+        const isOpen = item?.classList.contains('is-open') ?? false;
 
         // Close all other items
-        document.querySelectorAll('[data-faq-item].is-open').forEach(openItem => {
+        document.querySelectorAll('[data-faq-item].is-open').forEach((openItem) => {
           if (openItem !== item) {
             openItem.classList.remove('is-open');
-            const openContent = openItem.querySelector('[data-faq-content]') as HTMLElement;
+            const openContent = openItem.querySelector('[data-faq-content]') as HTMLElement | null;
             if (openContent) openContent.hidden = true;
-            const openTrigger = openItem.querySelector('[data-faq-trigger]') as HTMLButtonElement;
+            const openTrigger = openItem.querySelector(
+              '[data-faq-trigger]'
+            ) as HTMLButtonElement | null;
             if (openTrigger) openTrigger.setAttribute('aria-expanded', 'false');
           }
         });
 
         // Toggle current
         if (isOpen) {
-          item.classList.remove('is-open');
-          content.hidden = true;
+          item?.classList.remove('is-open');
+          if (content) content.hidden = true;
           trigger.setAttribute('aria-expanded', 'false');
         } else {
-          item.classList.add('is-open');
-          content.hidden = false;
+          item?.classList.add('is-open');
+          if (content) content.hidden = false;
           trigger.setAttribute('aria-expanded', 'true');
         }
       });
@@ -434,22 +472,23 @@ class AnimationController {
 
   // Booking form handling
   private initBookingForm(): void {
-    const form = document.getElementById('booking-form') as HTMLFormElement;
-    const success = document.getElementById('form-success') as HTMLElement;
-    const error = document.getElementById('form-error') as HTMLElement;
-    const resetBtn = document.getElementById('form-reset') as HTMLButtonElement;
-    const retryBtn = document.getElementById('form-retry') as HTMLButtonElement;
-    const submitBtn = form?.querySelector('[data-submit-btn]') as HTMLButtonElement;
-    const btnText = submitBtn?.querySelector('.btn-text') as HTMLElement;
-    const btnLoading = submitBtn?.querySelector('.btn-loading') as HTMLElement;
+    const form = document.getElementById('booking-form') as HTMLFormElement | null;
+    const success = document.getElementById('form-success') as HTMLElement | null;
+    const error = document.getElementById('form-error') as HTMLElement | null;
+    const resetBtn = document.getElementById('form-reset') as HTMLButtonElement | null;
+    const retryBtn = document.getElementById('form-retry') as HTMLButtonElement | null;
+    const submitBtn = form?.querySelector('[data-submit-btn]') as HTMLButtonElement | null;
+    const btnText = submitBtn?.querySelector('.btn-text') as HTMLElement | null;
+    const btnLoading = submitBtn?.querySelector('.btn-loading') as HTMLElement | null;
 
     if (!form) return;
 
     // Phone input formatting
-    const phoneInput = form.querySelector('#phone') as HTMLInputElement;
+    const phoneInput = form.querySelector('#phone') as HTMLInputElement | null;
     if (phoneInput) {
       phoneInput.addEventListener('input', (e) => {
-        let value = (e.target as HTMLInputElement).value.replace(/\D/g, '');
+        const target = e.target as HTMLInputElement;
+        let value = target.value.replace(/\D/g, '');
         if (value.startsWith('373')) value = value.slice(3);
         if (value.startsWith('0')) value = value.slice(1);
 
@@ -459,7 +498,7 @@ class AnimationController {
         if (value.length > 5) formatted += ' ' + value.slice(5, 7);
         if (value.length > 7) formatted += ' ' + value.slice(7, 9);
 
-        (e.target as HTMLInputElement).value = formatted.trim();
+        target.value = formatted.trim();
       });
     }
 
@@ -476,13 +515,13 @@ class AnimationController {
       btnText?.classList.add('hidden');
       btnLoading?.classList.remove('hidden');
 
-      const formData = new FormData(form);
+      // const _formData = new FormData(form); // used when fetch is enabled
 
       try {
         // In production, this would be your actual endpoint
-        // const response = await fetch(form.action, { method: 'POST', body: formData });
+        // const response = await fetch(form.action, { method: 'POST', body: _formData });
         // For demo, simulate success
-        await new Promise(resolve => setTimeout(resolve, 1500));
+        await new Promise((resolve) => setTimeout(resolve, 1500));
 
         form.classList.add('hidden');
         success?.classList.remove('hidden');
@@ -510,7 +549,7 @@ class AnimationController {
 
   // Smooth scroll for anchor links
   private initSmoothScroll(): void {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener('click', (e) => {
         const href = anchor.getAttribute('href');
         if (!href || href === '#') return;
@@ -520,9 +559,10 @@ class AnimationController {
 
         e.preventDefault();
 
-        const header = document.querySelector('header[data-header]');
-        const headerHeight = header?.offsetHeight || 0;
-        const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerHeight - 20;
+        const header = document.querySelector('header[data-header]') as HTMLElement | null;
+        const headerHeight = header?.offsetHeight ?? 0;
+        const targetPosition =
+          target.getBoundingClientRect().top + window.scrollY - headerHeight - 20;
 
         window.scrollTo({
           top: targetPosition,
@@ -556,17 +596,21 @@ class AnimationController {
       ticking = false;
     };
 
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(updateParallax);
-        ticking = true;
-      }
-    }, { passive: true });
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
   }
 
   // Cleanup on page unload (for View Transitions)
   public destroy(): void {
-    this.observers.forEach(observer => observer.disconnect());
+    this.observers.forEach((observer) => observer.disconnect());
     this.observers = [];
   }
 }
@@ -582,7 +626,8 @@ if (typeof window !== 'undefined') {
   });
 
   // Export for debugging
-  (window as any).__ANIMATION_CONTROLLER__ = controller;
+  (window as Window & { __ANIMATION_CONTROLLER__?: AnimationController }).__ANIMATION_CONTROLLER__ =
+    controller;
 }
 
 export {};

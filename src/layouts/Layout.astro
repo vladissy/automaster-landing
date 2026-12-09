@@ -1,11 +1,11 @@
 ---
-interface Props {
+type Props = {
   title: string;
   description: string;
   ogImage?: string;
   canonicalURL?: string;
   structuredData?: object;
-}
+};
 
 const {
   title,
@@ -17,10 +17,11 @@ const {
 
 const siteUrl = 'https://automaster.md';
 const siteName = 'АвтоМастер';
-const phoneNumber = '+373 60 123 456';
 const phoneHref = 'tel:+37360123456';
-const address = 'ул. Александру чел Бун 78, Кишинёв, Молдова';
 const coords = { lat: 47.0105, lon: 28.8638 };
+
+// Import main script for Vite processing (side-effect import)
+import '@/scripts/main.ts';
 ---
 
 <!doctype html>
@@ -51,82 +52,139 @@ const coords = { lat: 47.0105, lon: 28.8638 };
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
 
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f59e0b" />
+    <link rel="mask-icon" href="/favicon.svg" color="#f59e0b" />
 
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'AutoRepair',
-      'name': 'АвтоМастер',
-      'alternateName': 'AutoMaster',
-      'description': 'Профессиональный автосервис в Кишинёве. ТО, ремонт двигателей, подвеска, электрика, шиномонтаж, диагностика. Опыт 15+ лет, гарантия 2 года, оригинальные запчасти.',
-      'url': siteUrl,
-      'telephone': phoneHref,
-      'address': {
-        '@type': 'PostalAddress',
-        'streetAddress': 'ул. Александру чел Бун 78',
-        'addressLocality': 'Кишинёв',
-        'addressCountry': 'MD',
-        'postalCode': 'MD-2001'
-      },
-      'geo': {
-        '@type': 'GeoCoordinates',
-        'latitude': coords.lat,
-        'longitude': coords.lon
-      },
-      'openingHoursSpecification': [
-        {
-          '@type': 'OpeningHoursSpecification',
-          'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-          'opens': '08:00',
-          'closes': '20:00'
-        }
-      ],
-      'priceRange': '$$',
-      'currenciesAccepted': 'MDL',
-      'paymentAccepted': 'Cash, Credit Card, Bank Transfer',
-      'areaServed': {
-        '@type': 'City',
-        'name': 'Кишинёв'
-      },
-      'hasOfferCatalog': {
-        '@type': 'OfferCatalog',
-        'name': 'Автосервисные услуги',
-        'itemListElement': [
-          { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Техническое обслуживание (ТО)' }, 'price': '450', 'priceCurrency': 'MDL' },
-          { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Ремонт двигателя (ДВС)' }, 'price': '1200', 'priceCurrency': 'MDL' },
-          { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Ремонт подвески' }, 'price': '600', 'priceCurrency': 'MDL' },
-          { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Автоэлектрика и диагностика' }, 'price': '350', 'priceCurrency': 'MDL' },
-          { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Шиномонтаж' }, 'price': '200', 'priceCurrency': 'MDL' },
-          { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Компьютерная диагностика' }, 'price': '300', 'priceCurrency': 'MDL' }
-        ]
-      }
-    })} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'AutoRepair',
+        name: 'АвтоМастер',
+        alternateName: 'AutoMaster',
+        description:
+          'Профессиональный автосервис в Кишинёве. ТО, ремонт двигателей, подвеска, электрика, шиномонтаж, диагностика. Опыт 15+ лет, гарантия 2 года, оригинальные запчасти.',
+        url: siteUrl,
+        telephone: phoneHref,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'ул. Александру чел Бун 78',
+          addressLocality: 'Кишинёв',
+          addressCountry: 'MD',
+          postalCode: 'MD-2001',
+        },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: coords.lat,
+          longitude: coords.lon,
+        },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: [
+              'Monday',
+              'Tuesday',
+              'Wednesday',
+              'Thursday',
+              'Friday',
+              'Saturday',
+              'Sunday',
+            ],
+            opens: '08:00',
+            closes: '20:00',
+          },
+        ],
+        priceRange: '$$',
+        currenciesAccepted: 'MDL',
+        paymentAccepted: 'Cash, Credit Card, Bank Transfer',
+        areaServed: {
+          '@type': 'City',
+          name: 'Кишинёв',
+        },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Автосервисные услуги',
+          itemListElement: [
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Техническое обслуживание (ТО)' },
+              price: '450',
+              priceCurrency: 'MDL',
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Ремонт двигателя (ДВС)' },
+              price: '1200',
+              priceCurrency: 'MDL',
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Ремонт подвески' },
+              price: '600',
+              priceCurrency: 'MDL',
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Автоэлектрика и диагностика' },
+              price: '350',
+              priceCurrency: 'MDL',
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Шиномонтаж' },
+              price: '200',
+              priceCurrency: 'MDL',
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Компьютерная диагностика' },
+              price: '300',
+              priceCurrency: 'MDL',
+            },
+          ],
+        },
+      })}
+    />
 
-    {structuredData && (
-      <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-    )}
+    {
+      structuredData && (
+        <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+      )
+    }
 
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      'name': siteName,
-      'url': siteUrl,
-      'potentialAction': {
-        '@type': 'SearchAction',
-        'target': { '@type': 'EntryPoint', 'urlTemplate': `${siteUrl}/search?q={search_term_string}` },
-        'query-input': 'required name=search_term_string'
-      }
-    })} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: siteName,
+        url: siteUrl,
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: `${siteUrl}/search?q={search_term_string}`,
+          },
+          'query-input': 'required name=search_term_string',
+        },
+      })}
+    />
   </head>
-  <body class="bg-navy-950 text-white font-body antialiased">
+  <body class="bg-navy-950 font-body text-white antialiased">
     <slot />
-    <script type="module" src="/scripts/main.js"></script>
   </body>
 </html>

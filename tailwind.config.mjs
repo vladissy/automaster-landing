@@ -1,9 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    './src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}',
-    './public/**/*.html',
-  ],
+  content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}', './public/**/*.html'],
   theme: {
     extend: {
       colors: {
@@ -54,35 +51,38 @@ export default {
         'container-desktop': '4rem',
       },
       borderRadius: {
-        'card': '0.75rem',
-        'button': '0.5rem',
-        'hero': '1rem',
+        card: '0.75rem',
+        button: '0.5rem',
+        hero: '1rem',
       },
       boxShadow: {
         'layered-sm': '0 1px 2px 0 rgb(0 0 0 / 0.05), 0 1px 3px 1px rgb(0 0 0 / 0.1)',
-        'layered': '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.05)',
-        'layered-lg': '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.05)',
-        'layered-xl': '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.05)',
+        layered:
+          '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.05)',
+        'layered-lg':
+          '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.05)',
+        'layered-xl':
+          '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.05)',
         'glow-gold': '0 0 20px -5px rgb(245 158 11 / 0.4), 0 0 40px -10px rgb(245 158 11 / 0.2)',
         'glow-gold-lg': '0 0 30px -5px rgb(245 158 11 / 0.5), 0 0 60px -10px rgb(245 158 11 / 0.3)',
       },
       transitionDuration: {
-        'fast': '150ms',
-        'normal': '300ms',
-        'slow': '500ms',
+        fast: '150ms',
+        normal: '300ms',
+        slow: '500ms',
       },
       transitionTimingFunction: {
         'bounce-in': 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
-        'smooth': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        smooth: 'cubic-bezier(0.4, 0, 0.2, 1)',
       },
       animation: {
         'fade-up': 'fadeUp 0.6s ease-out forwards',
         'fade-up-stagger': 'fadeUp 0.6s ease-out forwards',
         'slide-up': 'slideUp 0.5s ease-out forwards',
         'scale-in': 'scaleIn 0.4s ease-out forwards',
-        'counter': 'counter 2s ease-out forwards',
+        counter: 'counter 2s ease-out forwards',
         'parallax-slow': 'parallaxSlow 20s linear infinite',
-        'shimmer': 'shimmer 2s ease-in-out infinite',
+        shimmer: 'shimmer 2s ease-in-out infinite',
       },
       keyframes: {
         fadeUp: {

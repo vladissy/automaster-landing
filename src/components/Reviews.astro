@@ -1,5 +1,5 @@
 ---
-interface Props {
+type Props = {
   reviews: Array<{
     id: string;
     author: string;
@@ -11,17 +11,17 @@ interface Props {
     car: string;
     service: string;
   }>;
-}
+};
 
 const { reviews } = Astro.props;
 ---
 
 <section id="reviews" class="section bg-navy-950" aria-labelledby="reviews-title">
   <div class="container-custom">
-    <header class="text-center max-w-3xl mx-auto mb-16" data-animate="fade-up">
+    <header class="mx-auto mb-16 max-w-3xl text-center" data-animate="fade-up">
       <span class="badge mb-4 inline-block">Отзывы клиентов</span>
       <h2 id="reviews-title" class="mb-4">Что говорят о нас</h2>
-      <p class="text-navy-300 text-fluid-lg">
+      <p class="text-fluid-lg text-navy-300">
         Более 340 отзывов на Google Maps со средней оценкой 4.9. Реальные истории реальных клиентов.
       </p>
       <div class="divider-gold mx-auto mt-8" aria-hidden="true"></div>
@@ -35,58 +35,77 @@ const { reviews } = Astro.props;
         data-reviews-swiper
       >
         <div class="swiper-wrapper" role="list">
-          {reviews.map((review) => (
-            <article
-              class="swiper-slide card-hover-lift"
-              role="listitem"
-              data-review={review.id}
-            >
-              <div class="flex items-center gap-3 mb-4" role="img" aria-label={`Оценка ${review.rating} из 5 звезд`}>
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <svg
-                    class="w-5 h-5 {i < review.rating ? 'text-gold-400 fill-current' : 'text-navy-600'}"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                  </svg>
-                ))}
-              </div>
-
-              <blockquote class="text-navy-300 text-fluid-base leading-relaxed mb-6">
-                &ldquo;{review.text}&rdquo;
-              </blockquote>
-
-              <div class="flex items-center gap-4 pt-4 border-t border-navy-800">
-                <img
-                  src={review.avatar}
-                  alt={review.avatarAlt}
-                  class="w-12 h-12 rounded-full object-cover border-2 border-gold-500/30"
-                  loading="lazy"
-                  width="48"
-                  height="48"
-                />
-                <div class="flex-1 min-w-0">
-                  <p class="font-heading font-semibold text-fluid-base truncate">{review.author}</p>
-                  <p class="text-fluid-sm text-navy-400">{review.car} · {review.service}</p>
-                  <time class="text-fluid-xs text-navy-500" dateTime={review.date}>{review.date}</time>
+          {
+            reviews.map((review) => (
+              <article class="swiper-slide card-hover-lift" role="listitem" data-review={review.id}>
+                <div
+                  class="mb-4 flex items-center gap-3"
+                  role="img"
+                  aria-label={`Оценка ${review.rating} из 5 звезд`}
+                >
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <svg
+                      class="{i < review.rating ? 'text-gold-400 fill-current' : 'text-navy-600'} h-5 w-5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      key={i}
+                    >
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                  ))}
                 </div>
-              </div>
-            </article>
-          ))}
+
+                <blockquote class="mb-6 text-fluid-base leading-relaxed text-navy-300">
+                  &ldquo;{review.text}&rdquo;
+                </blockquote>
+
+                <div class="flex items-center gap-4 border-t border-navy-800 pt-4">
+                  <img
+                    src={review.avatar}
+                    alt={review.avatarAlt}
+                    class="h-12 w-12 rounded-full border-2 border-gold-500/30 object-cover"
+                    loading="lazy"
+                    width="48"
+                    height="48"
+                  />
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate font-heading text-fluid-base font-semibold">
+                      {review.author}
+                    </p>
+                    <p class="text-fluid-sm text-navy-400">
+                      {review.car} · {review.service}
+                    </p>
+                    <time class="text-fluid-xs text-navy-500" dateTime={review.date}>
+                      {review.date}
+                    </time>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
         </div>
 
-        <div class="swiper-pagination" aria-label="Навигация по отзывам" data-swiper-pagination></div>
+        <div class="swiper-pagination" aria-label="Навигация по отзывам" data-swiper-pagination>
+        </div>
         <div class="swiper-button-prev" aria-label="Предыдущий отзыв" data-swiper-prev></div>
         <div class="swiper-button-next" aria-label="Следующий отзыв" data-swiper-next></div>
       </div>
 
-      <div class="text-center mt-12" data-animate="fade-up" data-delay="300">
-        <p class="text-navy-300 text-fluid-base mb-4">Хотите оставить свой отзыв? Мы будем благодарны за обратную связь.</p>
-        <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary inline-flex items-center gap-2">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+      <div class="mt-12 text-center" data-animate="fade-up" data-delay="300">
+        <p class="mb-4 text-fluid-base text-navy-300">
+          Хотите оставить свой отзыв? Мы будем благодарны за обратную связь.
+        </p>
+        <a
+          href="https://maps.google.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary inline-flex items-center gap-2"
+        >
+          <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+            ></path>
           </svg>
           Оставить отзыв на Google Maps
         </a>
@@ -111,12 +130,12 @@ const { reviews } = Astro.props;
   }
 
   .reviews-swiper .swiper-pagination-bullet-active {
-    @apply bg-gold-500 opacity-100 scale-125;
+    @apply scale-125 bg-gold-500 opacity-100;
   }
 
   .reviews-swiper .swiper-button-prev,
   .reviews-swiper .swiper-button-next {
-    @apply text-gold-500 opacity-60 hover:opacity-100 transition-opacity duration-fast;
+    @apply text-gold-500 opacity-60 transition-opacity duration-fast hover:opacity-100;
     width: 44px;
     height: 44px;
     background: rgba(10, 15, 26, 0.8);

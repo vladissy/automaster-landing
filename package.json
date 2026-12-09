@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "eslint . --ext .astro,.ts,.js",
+    "lint": "eslint .",
     "format": "prettier --write ."
   },
   "dependencies": {
@@ -17,14 +17,20 @@
     "swiper": "^11.1.0"
   },
   "devDependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@astrojs/tailwind": "^5.1.0",
     "@types/leaflet": "^1.9.8",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "astro-eslint-parser": "^3.2.0",
     "eslint": "^8.57.0",
+    "eslint-plugin-astro": "^3.2.3",
     "prettier": "^3.2.0",
     "prettier-plugin-astro": "^0.13.0",
     "prettier-plugin-tailwindcss": "^0.5.0",
     "tailwindcss": "^3.4.0",
     "typescript": "^5.4.0",
+    "typescript-eslint": "^8.75.0",
     "wrangler": "^4.172.1"
   }
 }
