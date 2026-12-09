@@ -1,0 +1,19 @@
+# АвтоМастер - robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://automaster.md/sitemap-index.xml
+
+# Disallow admin/private paths
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_astro/
+Disallow: /*.json$
+Disallow: /*.xml$
+
+# Crawl-delay for polite crawling
+Crawl-delay: 10
+
+# Host
+Host: https://automaster.md

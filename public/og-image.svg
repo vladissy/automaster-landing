@@ -1,0 +1,23 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#0a0f1a"/>
+  <rect x="600" y="0" width="600" height="630" fill="url(#gradient)"/>
+  <defs>
+    <linearGradient id="gradient" x1="600" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0a0f1a" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <text x="100" y="200" font-family="system-ui, sans-serif" font-weight="700" font-size="64" fill="white">АвтоМастер</text>
+  <text x="100" y="280" font-family="system-ui, sans-serif" font-weight="400" font-size="28" fill="#f59e0b">Профессиональный автосервис в Кишинёве</text>
+  <text x="100" y="350" font-family="system-ui, sans-serif" font-weight="400" font-size="22" fill="#94a3c0">ТО от 450 MDL • Ремонт ДВС • Подвеска • Электрика • Шиномонтаж • Диагностика</text>
+  <text x="100" y="430" font-family="system-ui, sans-serif" font-weight="600" font-size="20" fill="white">Опыт 15+ лет • Гарантия 2 года • Оригинальные запчасти</text>
+  <rect x="100" y="470" width="200" height="3" fill="url(#goldGradient)"/>
+  <defs>
+    <linearGradient id="goldGradient" x1="100" y1="470" x2="300" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <text x="100" y="550" font-family="system-ui, sans-serif" font-weight="500" font-size="24" fill="#f59e0b">📞 +373 60 123 456</text>
+  <text x="350" y="550" font-family="system-ui, sans-serif" font-weight="500" font-size="24" fill="#94a3c0">📍 ул. Александру чел Бун 78</text>
+</svg>

@@ -1,0 +1,96 @@
+---
+interface Props {
+  services: Array<{
+    id: string;
+    icon: string;
+    title: string;
+    description: string;
+    price: string;
+    features: string[];
+    popular?: boolean;
+  }>;
+}
+
+const { services } = Astro.props;
+---
+
+<section id="services" class="section bg-navy-950" aria-labelledby="services-title">
+  <div class="container-custom">
+    <header class="text-center max-w-3xl mx-auto mb-16" data-animate="fade-up">
+      <span class="badge mb-4 inline-block">Наши услуги</span>
+      <h2 id="services-title" class="mb-4">Полный спектр автосервисных работ</h2>
+      <p class="text-navy-300 text-fluid-lg">
+        От планового ТО до сложного ремонта двигателя. Честная диагностика, прозрачные цены, гарантия на все работы.
+      </p>
+      <div class="divider-gold mx-auto mt-8" aria-hidden="true"></div>
+    </header>
+
+    <div class="grid-auto-fit grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" role="list" aria-label="Список услуг">
+      {services.map((service, index) => (
+        <article
+          class="card-hover-lift group relative"
+          role="listitem"
+          data-animate="fade-up"
+          data-delay={index * 100}
+          data-service={service.id}
+        >
+          {service.popular && (
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
+              <span class="badge bg-gold-500 text-navy-950 font-semibold px-3 py-1 text-fluid-xs">Популярно</span>
+            </div>
+          )}
+
+          <div class="w-14 h-14 rounded-card bg-gold-500/10 flex items-center justify-center mb-6 group-hover:bg-gold-500/20 group-hover:shadow-[0_0_20px_rgba(245,158,11,0.3)] transition-all duration-normal">
+            <svg class="w-7 h-7 text-gold-500 group-hover:scale-110 transition-transform duration-normal" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              {service.icon === 'maintenance' && (
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              )}
+              {service.icon === 'engine' && (
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              )}
+              {service.icon === 'suspension' && (
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 2v4m0 12v4m-8-10h4m12-4h-4m-15.364 6.364l2.828 2.828m11.314 0l2.828-2.828m-14.142 11.314l2.828-2.828m11.314 0l2.828 2.828M4 12a8 8 0 1116 0 8 8 0 01-16 0zm8-6a6 6 0 100 12 6 6 0 000-12z" />
+              )}
+              {service.icon === 'electric' && (
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              )}
+              {service.icon === 'tires' && (
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m9.9 9.9l2.83 2.83M2 12h4m16 0h4M4.93 19.07l2.83-2.83m9.9-9.9l2.83-2.83" />
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" />
+              )}
+              {service.icon === 'diagnostics' && (
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m-4 0v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2z" />
+              )}
+            </svg>
+          </div>
+
+          <h3 class="font-heading font-semibold text-fluid-xl mb-3">{service.title}</h3>
+          <p class="text-navy-300 text-fluid-base mb-6 leading-relaxed">{service.description}</p>
+
+          <ul class="space-y-3 mb-6" role="list" aria-label="Что входит в услугу">
+            {service.features.map((feature) => (
+              <li class="flex items-start gap-3 text-fluid-sm text-navy-300">
+                <svg class="w-5 h-5 text-gold-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="pt-4 border-t border-navy-800 flex items-center justify-between">
+            <span class="font-heading font-bold text-fluid-2xl text-gold-400">{service.price}</span>
+            <a href="#contact" class="btn btn-outline text-fluid-sm px-4 py-2" data-service-cta={service.id}>
+              Записаться
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="text-center mt-12" data-animate="fade-up" data-delay="600">
+      <p class="text-navy-300 text-fluid-base mb-4">Не нашли нужную услугу? Мы выполняем любой ремонт — от замены лампочки до капитального восстановления.</p>
+      <a href="#contact" class="btn btn-secondary">Обсудить вашу задачу</a>
+    </div>
+  </div>
+</section>

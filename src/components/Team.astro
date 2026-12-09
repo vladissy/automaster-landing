@@ -1,0 +1,68 @@
+---
+interface Props {
+  team: Array<{
+    name: string;
+    role: string;
+    experience: string;
+    specialization: string[];
+    photo: string;
+  }>;
+}
+
+const { team } = Astro.props;
+---
+
+<section id="team" class="section bg-navy-950" aria-labelledby="team-title">
+  <div class="container-custom">
+    <header class="text-center max-w-3xl mx-auto mb-16" data-animate="fade-up">
+      <span class="badge mb-4 inline-block">Наша команда</span>
+      <h2 id="team-title" class="mb-4">Мастера своего дела</h2>
+      <p class="text-navy-300 text-fluid-lg">
+        Сертифицированные специалисты с опытом от 5 до 20 лет. Регулярно проходят обучение на новом оборудовании.
+      </p>
+      <div class="divider-gold mx-auto mt-8" aria-hidden="true"></div>
+    </header>
+
+    <div class="grid-auto-fit sm:grid-cols-2 lg:grid-cols-4" role="list" aria-label="Команда мастеров">
+      {team.map((member, index) => (
+        <article
+          class="card-hover-lift group text-center"
+          role="listitem"
+          data-animate="fade-up"
+          data-delay={index * 100}
+        >
+          <div class="relative mb-6">
+            <div class="aspect-square rounded-card overflow-hidden bg-navy-800">
+              <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gold-500/10 to-transparent">
+                <svg class="w-16 h-16 text-gold-500/30" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              </div>
+              {member.photo && (
+                <img
+                  src={member.photo}
+                  alt=""
+                  class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                  loading="lazy"
+                />
+              )}
+            </div>
+            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0">
+              {member.specialization.map((spec) => (
+                <span class="badge text-fluid-xs px-2.5 py-1" key={spec}>{spec}</span>
+              ))}
+            </div>
+          </div>
+          <h3 class="font-heading font-semibold text-fluid-lg mb-1">{member.name}</h3>
+          <p class="text-gold-400 text-fluid-sm font-medium mb-1">{member.role}</p>
+          <p class="text-navy-400 text-fluid-sm">
+            <svg class="w-4 h-4 inline-block mr-1 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            {member.experience} опыта
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

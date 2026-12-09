@@ -1,0 +1,10 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="#0a0f1a"/>
+  <rect x="200" y="200" width="400" height="200" rx="8" fill="#1e2740" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M250 300h300M250 340h300M250 380h200" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="280" cy="440" r="20" fill="#f59e0b" fill-opacity="0.3" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="520" cy="440" r="20" fill="#f59e0b" fill-opacity="0.3" stroke="#f59e0b" stroke-width="1.5"/>
+  <path d="M270 440h20M280 430v20M510 440h20M520 430v20" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+  <text x="400" y="450" font-family="system-ui, sans-serif" font-size="16" fill="#f59e0b" text-anchor="middle">ПОСЛЕ РЕМОНТА</text>
+  <text x="400" y="480" font-family="system-ui, sans-serif" font-size="12" fill="#4a5d8a" text-anchor="middle">Загрузите фото «после» в public/gallery/</text>
+</svg>
