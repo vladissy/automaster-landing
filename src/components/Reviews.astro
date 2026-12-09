@@ -45,7 +45,7 @@ const { reviews } = Astro.props;
                 >
                   {Array.from({ length: 5 }, (_, i) => (
                     <svg
-                      class="{i < review.rating ? 'text-gold-400 fill-current' : 'text-navy-600'} h-5 w-5"
+                      class={`h-5 w-5 ${i < review.rating ? 'fill-current text-gold-400' : 'text-navy-600'}`}
                       fill="currentColor"
                       viewBox="0 0 24 24"
                       aria-hidden="true"
@@ -116,26 +116,32 @@ const { reviews } = Astro.props;
 
 <style is:global>
   .reviews-swiper {
-    @apply overflow-hidden;
+    overflow: hidden;
   }
 
   .reviews-swiper .swiper-slide {
-    @apply h-auto;
+    height: auto;
   }
 
   .reviews-swiper .swiper-pagination-bullet {
-    @apply bg-navy-600 opacity-50 transition-all duration-fast;
+    background-color: rgb(56 71 109);
+    opacity: 0.5;
+    transition: all 150ms ease;
     width: 10px;
     height: 10px;
   }
 
   .reviews-swiper .swiper-pagination-bullet-active {
-    @apply scale-125 bg-gold-500 opacity-100;
+    transform: scale(1.25);
+    background-color: rgb(245 158 11);
+    opacity: 1;
   }
 
   .reviews-swiper .swiper-button-prev,
   .reviews-swiper .swiper-button-next {
-    @apply text-gold-500 opacity-60 transition-opacity duration-fast hover:opacity-100;
+    color: rgb(245 158 11);
+    opacity: 0.6;
+    transition: opacity 150ms ease;
     width: 44px;
     height: 44px;
     background: rgba(10, 15, 26, 0.8);
@@ -144,23 +150,39 @@ const { reviews } = Astro.props;
     border-radius: 50%;
   }
 
+  .reviews-swiper .swiper-button-prev:hover,
+  .reviews-swiper .swiper-button-next:hover {
+    opacity: 1;
+  }
+
   .reviews-swiper .swiper-button-prev:after,
   .reviews-swiper .swiper-button-next:after {
-    @apply text-fluid-xl font-bold;
+    font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+    font-weight: 700;
   }
 
   .reviews-swiper .swiper-button-prev {
-    @apply left-0 md:-left-12;
+    left: 0;
   }
 
   .reviews-swiper .swiper-button-next {
-    @apply right-0 md:-right-12;
+    right: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .reviews-swiper .swiper-button-prev {
+      left: -3rem;
+    }
+
+    .reviews-swiper .swiper-button-next {
+      right: -3rem;
+    }
   }
 
   @media (max-width: 1024px) {
     .reviews-swiper .swiper-button-prev,
     .reviews-swiper .swiper-button-next {
-      @apply hidden;
+      display: none;
     }
   }
 </style>

@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
+import image from '@astrojs/image';
 
 export default defineConfig({
   site: 'https://automaster.md',
@@ -13,6 +14,9 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     sitemap(),
+    image({
+      serviceEntryPoint: '@astrojs/image/sharp',
+    }),
   ],
   vite: {
     css: {
